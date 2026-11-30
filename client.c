@@ -59,6 +59,8 @@ int main(){
         printf("Message: %s\n", stringData);
     }
 
-
+    close(clientFd);
     return 0;
 }
+
+void sendPacket(int queryId, int *parameters)

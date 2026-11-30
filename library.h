@@ -7,25 +7,47 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <ctype.h>
+#include <string.h>
 
-#define SIZE_FOR_STRINGS 100
+#define BUFFER_SIZE 255
+#define MAX_DESCRIPTION 500
+#define INIT_CAP 2
 
-typedef struct Student {
-    unsigned int id;
-    char name[SIZE_FOR_STRINGS];
-    char surname[SIZE_FOR_STRINGS];
-    unsigned int year;
-} student_t;
+typedef struct DynamicArray{
+    void* array;
+    int capacity;
+    size_t size;
+}darr_t;
+
+typedef struct node{
+    void* data;
+    struct node *next;
+}node_t;
+
+typedef struct DynamicList{
+    node_t *head;
+    node_t *end; 
+}dlist_t;
 
 typedef struct Course {
-    unsigned int id;
-    char title[SIZE_FOR_STRINGS];
-    char description[SIZE_FOR_STRINGS];
-    bool semester; // winterSemester = true, summerSemester = false
-} course_t;
+    unsigned int courseId;
+    char title[BUFFER_SIZE];
+    char description[MAX_DESCRIPTION];
+    bool semester; // winterSemester = false, summerSemester = true
+    int counterOfStudents;
+}course_t;
+
+typedef struct Student {
+    unsigned int studentId;
+    char name[BUFFER_SIZE];
+    char surname[BUFFER_SIZE];
+    unsigned int year;
+    course_t coursesOfAttendance[BUFFER_SIZE];
+}student_t;
 
 typedef struct Score {
-    unsigned int *student_id;
-    unsigned int *course_id;
-    unsigned int grade;
-} score_t;
+    unsigned int studentId;
+    unsigned int courseId;
+    float grade; // 8.6 *see if there is a round to the first decimal.
+    bool status; // not_passed = 0, passed = 1;
+}score_t;
