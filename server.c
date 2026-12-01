@@ -1,4 +1,16 @@
 #include "library.h"
+
+int initArrayStudents(darr_t *array);
+darr_t* constructDarr();
+void readStudents(darr_t *array);
+
+
+
+
+// Global declarations 
+
+darr_t *studentArray = 0;
+
 /*
 
 Server Side of Socket
@@ -37,22 +49,19 @@ int main(){
 and for the functions with deletion lists*/
 
 int initArrayStudents(darr_t *array){
-    arr->arr = malloc(sizeof(int)*INIT_CAP);
-    if (arr->arr == NULL) return 0; 
-    arr->cap = INIT_CAP;
-    arr->size = -1;
+    array->array = malloc(sizeof(student_t)*INIT_CAP);
+    if (array->array == NULL) return 0; 
+    array->capacity = INIT_CAP;
+    array->size = 0;
     return 1;
 }
 
-
-darr_t* construct_darr(){
-    darr_t *arr;
-    arr = malloc(sizeof(darr_t));
-    if (arr == NULL) exit(1);
-    if (init_arr(arr)) return arr;
-    exit(1);
+darr_t* constructDarr(){
+    darr_t *array;
+    array = malloc(sizeof(darr_t));
+    if (array == NULL) exit(1);
+    if (init_arr(array)) return array;
 }
-
 
 int initArrayCourses(darr_t *array); 
 int initArrayScore(darr_t *array);
@@ -61,37 +70,47 @@ int initArrayScore(darr_t *array);
 /*Before we create the dynamic arrays we have to read the files
 where the info is stored*/
 
-int readStudents(){ // am , name , surname, year, 
-    FILE *fp = fopen("students.txt", "r");
-    int i = 0;
-    // initArrayStudents();
-    do{
-        student_t *student;
-        char buffer[BUFFER_SIZE];
-        char *string;
-        string = fgets(buffer, BUFFER_SIZE, fp); // i think this should be outside
-        int j = 0;
-        student->studentId = atoi(strtok(string, ","));
-        strcpy(student->name, strtok(string, ","));
-        strcpy(student->surname, strtok(string, ","));
-        student->year = atoi(strtok(NULL, ","));
 
-    }while(!EOF);
+void readStudents(darr_t *array){ // am , name , surname, year, 
+    FILE *fp = fopen("./students.txt", "r");
+    char buffer[BUFFER_SIZE];
+
+    while(fgets(buffer, sizeof(buffer), fp)){
+        buffer[strcspn(buffer, "\n")] = '\0';
+        if(buffer[0] == '\0') continue;
+
+        if(array->size == (size_t)array->capacity){
+            int newCapacity = array->capacity*INIT_CAP;
+            void *tmp = realloc(array->array, sizeof(student_t) * newCapacity);
+            array->array = tmp;
+            array->capacity = newCapacity;
+        }
+
+        student_t *students = (student_t *)array->array;
+        student_t *current = &students[array->size];
+
+        char *token = strtok(buffer, ",");
+        current->studentId = (unsigned int)atoi(token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->name, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->surname, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        current->year = (unsigned int)atoi(token);
+
+        // array->size++; 
+
+        printfStudent(&students[array->size++]);
+    
+    }
     fclose(fp);
-    return 0;
-}
-
-int initArrayStudents(darr_t *array){
-    array->(student_t *)(array) = (student_t *)malloc(sizeof(student_t)*INIT_CAP)
-    if(array->array == NULL) return 0;
-    array->capacity = INIT_CAP;
-    array->size = -1;
-    return 1;
 }
 
 int initArrayCourses(darr_t *array){
-    size_t effectiveSize = 0;
-    array->(course_t *)(array) = (course_t *)malloc(sizeof(course_t)*INIT_CAP)
+    array->array = (course_t *)malloc(sizeof(course_t)*INIT_CAP);
     if(array->array == NULL) return 0;
     array->capacity = INIT_CAP;
     array->size = -1;
@@ -99,8 +118,7 @@ int initArrayCourses(darr_t *array){
 }
 
 int initArrayScore(darr_t *array){
-    size_t effectiveSize = 0;
-    array->(score_t *)(array) = (score_t *)malloc(sizeof(score_t)*INIT_CAP)
+    array->array = (score_t *)malloc(sizeof(score_t)*INIT_CAP);
     if(array->array == NULL) return 0;
     array->capacity = INIT_CAP;
     array->size = -1;
@@ -122,7 +140,7 @@ void getCourseScore(const score_t *score);
 score_t getAllScores(const score_t *score);
 void getMedian(const score_t *score); // inside call the getAllScores and divide it by the number of passed courses
 
-void updateScoreCourse(unsigned int studentId)
+void updateScoreCourse(unsigned int studentId);
 
 void checkStudentExist(unsigned int studentId);
 
