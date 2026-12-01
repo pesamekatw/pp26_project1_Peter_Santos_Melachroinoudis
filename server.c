@@ -148,5 +148,5 @@ void getPacket();
 void analyzePacket();
 
 
-void stripNewLine() // -> \n, 
+void stripNewLine(); // -> \n, 
 

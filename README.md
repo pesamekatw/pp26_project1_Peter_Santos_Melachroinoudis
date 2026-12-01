@@ -1,3 +1,9 @@
+# Student Database in C
+### This is part of my course: Advanced Programming. Below you will find the brief of the project in Greek and English. I am documenting the development of the project in my yt channel [pesamekatw]!
+
+
+### Ελληνικά:
+
 Στην παρούσα εργασία καλείστε να υλοποιήσετε ένα mini σχήμα βάσης δεδομένων για τη
 γραμματεία του τμήματος, χρησιμοποιώντας γλώσσα C και το POSIX API. Συγκεκριμένα
 θέλουμε να κρατάμε στοιχεία για:
@@ -5,14 +11,12 @@
 Μαθήματα (ΚωδικοςΜαθήματος, Τίτλος, Εξάμηνο, Περιγραφή)
 Βαθμολογίες (ΑΜ, ΚωδικόςΜαθήματος, βαθμός)
 
-
 Τα στοιχεία αυτά σώζονται σε τρία αντίστοιχα αρχεία.
 Το σύστημα ακολουθεί την αρχιτεκτονική client server. Στη μεριά του client εμφανίζεται
 μέσω μενού επιλογών η δυνατότητα να εισάγει, ενημερώσει, διαγράψει, στοιχεία για
 συγκεκριμένο φοιτητή, μάθημα και βαθμολογία (9 επιλογές). Επιπλέον η δυνατότητα
 αναζήτησης όλων των βαθμών ενός φοιτητή και όλων των βαθμολογιών σε ένα μάθημα (11
-επιλογές συνολικά). [x]
-
+επιλογές συνολικά).
 
 Ο client κατόπιν της επιλογής του χρήστη αποστέλλει τα στοιχεία του ερωτήματος στον
 server που είναι υπεύθυνος για το χειρισμό της βάσης δεδομένων (ο client δεν έχει
@@ -21,11 +25,9 @@ server που είναι υπεύθυνος για το χειρισμό της 
 κωδικοποιημένο ως εξής <ΙDερωτήματος> <παράμετροι>, λαμβάνει την απάντηση από τον
 server και εμφανίζει στην οθόνη το αποτέλεσμα που έλαβε.
 
-
 Ο server για κάθε client που συνδέεται δημιουργεί νέο process (working process) στο οποίο
 περνάει το socket της σύνδεσης και το οποίο είναι υπεύθυνο για να απαντήσει στα
 ερωτήματα του client.
-
 
 Τα ερωτήματα και η επεξεργασία τους γίνονται από ξεχωριστά executables. Τα executables
 αυτά χειρίζονται απευθείας τα αρχεία δεδομένων και αναλαμβάνουν να συνθέσουν την
@@ -37,7 +39,6 @@ process) η οποία και θα καλέσει το αντίστοιχο exec
 Αφού το working process λάβει τα αποτελέσματα από το query process τα προωθεί στο
 socket που συνδέεται με τον client και αναμένει το επόμενο ερώτημα ή ειδικό κωδικό
 τερματισμού στην οποία περίπτωση τερματίζει το working process.
-
 
 Υλοποιήστε τα executables ως εξής. Κάθε executable θα δέχεται αντίστοιχες παραμέτρους
 κατά την κλήση του. Στη συνέχεια θα διαβάζει και θα φορτώνει στη μνήμη τα περιεχόμενα
@@ -53,11 +54,38 @@ generic δυναμικών πινάκων και λιστών. Ασχέτως λ
 γράφουν τα αντίστοιχα αποτελέσματα στον default file descriptor για έξοδο και παγιώνουν
 ότι αλλαγές χρειαστεί να γίνουν στα αρχεία πριν τερματίσουν.
 
-
 Στα πλαίσια της εργασίας αυτής δε χρειάζεται να ασχοληθείτε με τα ζητήματα συγχρονισμού
 που ανακύπτουν.
 
+### English:
 
+In this assignment, you are tasked with implementing a mini database schema for a department’s administrative office, using the C programming language and the POSIX API. Specifically, you need to store data regarding:
+Students (Student ID, First Name, Last Name, Year of Study)
+Courses (Course Code, Title, Semester, Description)
+Grades (Student ID, Course Code, Grade)
+
+This data is to be stored in three corresponding files.
+The system follows a client-server architecture. On the client side, a menu of options is provided, allowing the user to insert, update, or delete records for a specific student, course, or grade (9 options). Additionally, the system must support searching for all grades belonging to a specific student, as well as all grades recorded for a specific course (11 options in total).
+
+Upon a user selection, the client sends the query details to the server, which is responsible for managing the database (the client does not have direct access to the files; only the server does). Client-server communication is conducted via Internet stream sockets on a port of your choice. After sending the query—encoded in the format `<QueryID> <parameters>`—the client receives a response from the server and displays the result on the screen. For every client that connects, the server creates a new process (a "working process") to which it passes the connection socket; this process is responsible for responding to the client's queries.
+
+Queries and their processing are handled by separate executables. These executables interact directly with the data files and are responsible for constructing the response, which is ultimately forwarded to the client. A working process reads and parses the incoming query. It then spawns a child process (a "query process") that invokes the appropriate executable to process the query. Communication between the working process and the query process is facilitated via pipes and input/output redirection. The query process terminates once the executable finishes its execution. After receiving the results from the query process, the working process forwards them to the client's socket and waits for the next query—or for a specific termination code, in which case the working process itself terminates.
+
+Implement the executables as follows: Each executable should accept the necessary parameters upon invocation. It should then read the required files and load their contents into memory. For insertion and update queries, use dynamic arrays to store the data in memory; for deletion queries, use lists. For the output displays (two in total), you may use any structure you prefer. The files
+must always be kept sorted: students by student ID (AM), courses by course code,
+and grades first by student ID and then by course code.
+Ensure that any required searches take advantage of the fact that the files are sorted,
+whenever possible. Depending on the specific query, algorithms such as Quicksort or
+Insertion Sort may prove useful. Extra bonus points will be awarded for the use of
+generic dynamic arrays and lists. Regardless of implementation details, the executables
+must write the corresponding results to the default output file descriptor and commit
+any necessary changes to the files before terminating.
+
+For the purposes of this assignment, you do not need to address any synchronization
+issues that may arise.
+
+
+### Notes and Q&A:
 
 --- 
 Client - Server Model(InternetStream Socket):
