@@ -1,6 +1,8 @@
 #include "library.h"
 
 int initArrayStudents(darr_t *array);
+int initArrayCourses(darr_t *array); 
+int initArrayScore(darr_t *array);
 darr_t* constructDarr();
 void readStudents(darr_t *array);
 
@@ -56,6 +58,22 @@ int initArrayStudents(darr_t *array){
     return 1;
 }
 
+int initArrayCourses(darr_t *array){
+    array->array = malloc(sizeof(course_t)*INIT_CAP);
+    if(array->array == NULL) return 0;
+    array->capacity = INIT_CAP;
+    array->size = 0;
+    return 1;
+}
+
+int initArrayScore(darr_t *array){
+    array->array = malloc(sizeof(score_t)*INIT_CAP);
+    if(array->array == NULL) return 0;
+    array->capacity = INIT_CAP;
+    array->size = 0;
+    return 1;
+}
+
 darr_t* constructDarr(){
     darr_t *array;
     array = malloc(sizeof(darr_t));
@@ -63,8 +81,6 @@ darr_t* constructDarr(){
     if (init_arr(array)) return array;
 }
 
-int initArrayCourses(darr_t *array); 
-int initArrayScore(darr_t *array);
 
 
 /*Before we create the dynamic arrays we have to read the files
@@ -109,21 +125,8 @@ void readStudents(darr_t *array){ // am , name , surname, year,
     fclose(fp);
 }
 
-int initArrayCourses(darr_t *array){
-    array->array = (course_t *)malloc(sizeof(course_t)*INIT_CAP);
-    if(array->array == NULL) return 0;
-    array->capacity = INIT_CAP;
-    array->size = -1;
-    return 1;
-}
 
-int initArrayScore(darr_t *array){
-    array->array = (score_t *)malloc(sizeof(score_t)*INIT_CAP);
-    if(array->array == NULL) return 0;
-    array->capacity = INIT_CAP;
-    array->size = -1;
-    return 1;
-}
+
 
 
 

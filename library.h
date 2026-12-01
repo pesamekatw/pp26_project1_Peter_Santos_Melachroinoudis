@@ -33,8 +33,8 @@ typedef struct Course {
     unsigned int courseId;
     char title[BUFFER_SIZE];
     char description[MAX_DESCRIPTION];
-    bool semester; // winterSemester = false, summerSemester = true
-    int counterOfStudents;
+    unsigned int semester;
+    unsigned int counterOfStudents;
 }course_t;
 
 typedef struct Student {

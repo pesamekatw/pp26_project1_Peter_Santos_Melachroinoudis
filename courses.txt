@@ -1,1 +1,2 @@
-034K5, Linear Algebra, 1, Lorem ipsum, counterOfStudents
+03482, Linear Algebra, 1, Lorem ipsum, 32
+07583, Advanced Programming, 3, Lorem ipsum and such, 61

@@ -3,14 +3,23 @@
 void readStudents(darr_t* array);
 void printfStudent(student_t *student);
 int initArrayStudent(darr_t *array);
-darr_t* construct_darr();
+int initArrayCourses(darr_t *array);
+void readCourses(darr_t *array);
+void printfCourse(course_t *course);
 
-darr_t *array = 0;
+darr_t* constructDarr();
+
+darr_t *studentArray = 0;
+darr_t *courseArray = 0;
 
 int main(){
-    darr_t *array= construct_darr();
-    initArrayStudent(array);
-    readStudents(array);
+    darr_t *studentArray= constructDarr();
+    initArrayStudent(studentArray);
+    readStudents(studentArray);
+
+    darr_t *courseArray = constructDarr();
+    initArrayCourses(courseArray);
+    readCourses(courseArray);
     return 0;
 }
 
@@ -22,7 +31,15 @@ int initArrayStudent(darr_t *array){
     return 1;
 }
 
-darr_t* construct_darr(){
+int initArrayCourses(darr_t *array){
+    array->array = malloc(sizeof(course_t)*INIT_CAP);
+    if(array->array == NULL) return 0;
+    array->capacity = INIT_CAP;
+    array->size = 0;
+    return 1;
+}
+
+darr_t* constructDarr(){
     darr_t *array;
     array = malloc(sizeof(darr_t));
     if (array == NULL) exit(1);
@@ -64,22 +81,53 @@ void readStudents(darr_t *array){ // am , name , surname, year,
         printfStudent(&students[array->size++]);
     
     }
-
-    // do{
-    //     student_t *student;
-    //     char *string;
-    //     string = fgets(buffer, BUFFER_SIZE, fp); // i think this should be outside
-    //     student->studentId = atoi(strtok(string, ","));
-    //     strcpy(student->name, strtok(string, ","));
-    //     strcpy(student->surname, strtok(string, ","));
-    //     student->year = atoi(strtok(NULL, ","));
-    //     array->array = (student_t *)student;
-    //     array++;
-    // }while(!EOF);
     fclose(fp);
 }
 
+void readCourses(darr_t *array){
+    FILE *fp = fopen("./courses.txt", "r");
+    char buffer[BUFFER_SIZE];
+
+    while(fgets(buffer, sizeof(buffer), fp)){
+        buffer[strcspn(buffer, "\n")] = '\0';
+        if(buffer[0] == '\0') continue;
+
+        if(array->size == (size_t)array->capacity){
+            int newCapacity = array->capacity*INIT_CAP;
+            void *tmp = realloc(array->array, sizeof(course_t) * newCapacity);
+            array->array = tmp;
+            array->capacity = newCapacity;
+        }
+
+        course_t *courses = (course_t *)array->array;
+        course_t *current = &courses[array->size];
+
+        char *token = strtok(buffer, ",");
+        current->courseId = (unsigned int)atoi(token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->title, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        current->semester = (unsigned int)atoi(token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->description, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        current->counterOfStudents = (unsigned int)atoi(token); 
+
+        // array->size++; 
+
+        printfCourse(&courses[array->size++]);
+
+    }
+}
 
 void printfStudent(student_t *student){
     printf("%u, %s, %s, %u\n", student->studentId, student->name, student->surname, student->year);
+}
+
+void printfCourse(course_t *course){
+    printf("%u, %s, %u, %s, %u\n", course->courseId, course->title, course->semester, course->description, course->counterOfStudents);
 }
