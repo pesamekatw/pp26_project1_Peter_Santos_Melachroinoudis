@@ -30,7 +30,7 @@ typedef struct DynamicList{
 }dlist_t;
 
 typedef struct Course {
-    unsigned int courseId;
+    int courseId;
     char title[BUFFER_SIZE];
     char description[MAX_DESCRIPTION];
     unsigned int semester;
@@ -38,7 +38,7 @@ typedef struct Course {
 }course_t;
 
 typedef struct Student {
-    unsigned int studentId;
+    int studentId;
     char name[BUFFER_SIZE];
     char surname[BUFFER_SIZE];
     unsigned int year;
@@ -46,8 +46,8 @@ typedef struct Student {
 }student_t;
 
 typedef struct Score {
-    unsigned int studentId;
-    unsigned int courseId;
+    int studentId;
+    int courseId;
     float grade; // 8.6 *see if there is a round to the first decimal.
     bool status; // not_passed = 0, passed = 1;
 }score_t;
