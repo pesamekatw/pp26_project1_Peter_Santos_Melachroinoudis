@@ -165,9 +165,6 @@ void readCourses(darr_t *array){
     }
 }
 
-student_t getStudentInfo(const student_t *student);
-student_t updateStudentInfo(student_t *student);
-student_t deleteStudent(const student_t *student);
 
 course_t getCourseInfo(const course_t *course);
 void courseEnrollment(student_t *student); // add the name of the course in the students array.
@@ -179,7 +176,7 @@ void getMedian(const score_t *score); // inside call the getAllScores and divide
 
 void updateScoreCourse(int studentId);
 
-void checkStudentExist(int studentId);
+
 
 void getPacket();
 void analyzePacket();

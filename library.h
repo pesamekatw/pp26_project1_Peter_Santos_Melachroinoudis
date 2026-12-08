@@ -51,3 +51,11 @@ typedef struct Score {
     float grade; // 8.6 *see if there is a round to the first decimal.
     bool status; // not_passed = 0, passed = 1;
 }score_t;
+
+
+darr_t* constructDarr(){
+    darr_t *array;
+    array = malloc(sizeof(darr_t));
+    if (array == NULL) exit(1);
+    if (init_arr(array)) return array;
+}

@@ -7,9 +7,11 @@
 Στην παρούσα εργασία καλείστε να υλοποιήσετε ένα mini σχήμα βάσης δεδομένων για τη
 γραμματεία του τμήματος, χρησιμοποιώντας γλώσσα C και το POSIX API. Συγκεκριμένα
 θέλουμε να κρατάμε στοιχεία για:
-Φοιτητές (ΑΜ, όνομα, επμο, έτοςΦοίτησης)
+Φοιτητές (ΑΜ, όνομα, επμο, έτοςΦοίτησης) 
 Μαθήματα (ΚωδικοςΜαθήματος, Τίτλος, Εξάμηνο, Περιγραφή)
 Βαθμολογίες (ΑΜ, ΚωδικόςΜαθήματος, βαθμός)
+
+Check!
 
 Τα στοιχεία αυτά σώζονται σε τρία αντίστοιχα αρχεία.
 Το σύστημα ακολουθεί την αρχιτεκτονική client server. Στη μεριά του client εμφανίζεται
@@ -18,12 +20,22 @@
 αναζήτησης όλων των βαθμών ενός φοιτητή και όλων των βαθμολογιών σε ένα μάθημα (11
 επιλογές συνολικά).
 
+Check!
+
 Ο client κατόπιν της επιλογής του χρήστη αποστέλλει τα στοιχεία του ερωτήματος στον
 server που είναι υπεύθυνος για το χειρισμό της βάσης δεδομένων (ο client δεν έχει
 απευθείας πρόσβαση στα αρχεία, μόνο ο server έχει). Η επικοινωνία client server γίνεται
 μέσω Internetstream sockets σε port της επιλογής σας. Ο client αφού αποστείλει το ερώτημα
 κωδικοποιημένο ως εξής <ΙDερωτήματος> <παράμετροι>, λαμβάνει την απάντηση από τον
 server και εμφανίζει στην οθόνη το αποτέλεσμα που έλαβε.
+
+- We will need a handle_query function that takes the response of the client and then gives it to the server and then create a working process
+- I did some research and i found that in the function family of exec by default runs the executable in the same process it was called, and when it
+finishes it cannot be restored. So in order to prevent that i have to use the execvp inside of a child process. For each user that tries to access the server 
+i have to create a new process and then return back at the main program.
+
+12/8/2026
+Ok so i thought about it and i have made 3 files for the 3 things this program does. First the student.c where i store all of the functions for the student info and update and deletion. (When the client parses one of the 3 codes (get, update, delete)) I will use this as an argument to pass to my child process and do what asked and return the answer to the user. Second the course.c where the same procedure happens again with the parameters from the query and lastly the scores, where i implement all of the maths to get the grades.
 
 Ο server για κάθε client που συνδέεται δημιουργεί νέο process (working process) στο οποίο
 περνάει το socket της σύνδεσης και το οποίο είναι υπεύθυνο για να απαντήσει στα
