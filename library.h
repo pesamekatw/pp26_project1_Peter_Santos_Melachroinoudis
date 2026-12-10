@@ -33,25 +33,23 @@ typedef struct Course {
     int courseId;
     char title[BUFFER_SIZE];
     char description[MAX_DESCRIPTION];
-    unsigned int semester;
-    unsigned int counterOfStudents;
+    int semester;
+    int counterOfStudents;
 }course_t;
 
 typedef struct Student {
     int studentId;
     char name[BUFFER_SIZE];
     char surname[BUFFER_SIZE];
-    unsigned int year;
-    course_t coursesOfAttendance[BUFFER_SIZE];
+    int semester;
+    int coursesOfAttendance;
 }student_t;
 
 typedef struct Score {
     int studentId;
     int courseId;
     float grade; // 8.6 *see if there is a round to the first decimal.
-    bool status; // not_passed = 0, passed = 1;
 }score_t;
-
 
 darr_t* constructDarr(){
     darr_t *array;
@@ -59,3 +57,9 @@ darr_t* constructDarr(){
     if (array == NULL) exit(1);
     if (init_arr(array)) return array;
 }
+
+void printfStudent(const student_t *student){
+    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->year);
+}
+
+// Maybe put all of the printf's in here to use them in the files

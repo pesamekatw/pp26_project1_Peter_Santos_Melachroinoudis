@@ -37,6 +37,9 @@ i have to create a new process and then return back at the main program.
 12/8/2026
 Ok so i thought about it and i have made 3 files for the 3 things this program does. First the student.c where i store all of the functions for the student info and update and deletion. (When the client parses one of the 3 codes (get, update, delete)) I will use this as an argument to pass to my child process and do what asked and return the answer to the user. Second the course.c where the same procedure happens again with the parameters from the query and lastly the scores, where i implement all of the maths to get the grades.
 
+12/10/2026 
+So i dove deeper and i was in a bit of a pickle. I wanted to sent a whole sturcture called packet_t however i figured i can send a buffer in the QueryId | Parameters form that it says and then decode it in the working process and take the data that i want and return it to the client with the answer.
+
 Ο server για κάθε client που συνδέεται δημιουργεί νέο process (working process) στο οποίο
 περνάει το socket της σύνδεσης και το οποίο είναι υπεύθυνο για να απαντήσει στα
 ερωτήματα του client.

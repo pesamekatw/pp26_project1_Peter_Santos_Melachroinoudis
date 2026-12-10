@@ -27,7 +27,7 @@ int initArrayStudents(darr_t *array){
     return 1;
 }
 
-void readStudents(darr_t *array){ // am , name , surname, year, 
+void readStudents(darr_t *array){ // am , name , surname, semester, 
     FILE *fp = fopen("./students.txt", "r");
     char buffer[BUFFER_SIZE];
 
@@ -55,19 +55,15 @@ void readStudents(darr_t *array){ // am , name , surname, year,
         snprintf(current->surname, BUFFER_SIZE, "%s", token);
 
         token = strtok(NULL, ",");
-        current->year = atoi(token);
+        current->semester = atoi(token);
 
         qsort(studentArray->array, studentArray->size, sizeof(student_t), compareStudentId);
 
         printfStudent(&students[array->size++]);
-    
     }
     fclose(fp);
 }
 
-void printfStudent(const student_t *student){
-    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->year);
-}
 
 int compareStudentId(const void *a, const void *b){
     const student_t *studentA = (const student_t* )a;
