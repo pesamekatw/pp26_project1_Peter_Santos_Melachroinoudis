@@ -13,13 +13,13 @@
 #define MAX_DESCRIPTION 500
 #define INIT_CAP 2
 
-typedef struct DynamicArray{
+typedef struct DynamicArray{ // used for students and courses
     void* array;
     int capacity;
     size_t size;
 }darr_t;
 
-typedef struct node{
+typedef struct node{ // used for the scores
     void* data;
     struct node *next;
 }node_t;

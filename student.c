@@ -2,14 +2,11 @@
 
 int initArrayStudents(darr_t *array);
 void readStudents(darr_t *array);
-void printfStudent(const student_t *student);
 int compareStudentId(const void* a, const void* b);
-int binarySearchStudents(student_t *array, int size, int key);
 void getStudentInfo(const student_t *student);
-int authorizeStudent(const student_t *student);
-student_t updateStudentInfo(student_t *student);
-student_t deleteStudent(const student_t *student); // maybe void 
 void checkStudentExist(const student_t *student);
+int authorizeStudent(const student_t *student);
+int binarySearchStudents(student_t *array, int size, int key);
 
 darr_t *studentArray = 0;
 
@@ -63,7 +60,6 @@ void readStudents(darr_t *array){ // am , name , surname, semester,
     }
     fclose(fp);
 }
-
 
 int compareStudentId(const void *a, const void *b){
     const student_t *studentA = (const student_t* )a;
