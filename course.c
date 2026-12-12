@@ -8,7 +8,7 @@ void checkCourseExist(const course_t *course);
 int binarySearchCourse(course_t *array);
 int updateCourseAttendance(course_t *array);
 void removeCourseForStudent(const student_t *student, const course_t *course);
-
+void saveCourses(daddr_t *array);
 
 darr_t *courseArray = 0;
 

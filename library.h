@@ -51,6 +51,14 @@ typedef struct Score {
     float grade; // 8.6 *see if there is a round to the first decimal.
 }score_t;
 
+int init_arr(darr_t *array){
+    array->array = malloc(sizeof(int)*INIT_CAP);
+    if (array->array == NULL) return 0; 
+    array->capacity = INIT_CAP;
+    array->size = 0;
+    return 1;
+}
+
 darr_t* constructDarr(){
     darr_t *array;
     array = malloc(sizeof(darr_t));
@@ -59,7 +67,11 @@ darr_t* constructDarr(){
 }
 
 void printfStudent(const student_t *student){
-    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->year);
+    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->semester);
+}
+
+void printfCourse(course_t *course){
+    printf("%d, %s, %d, %s, %d\n", course->courseId, course->title, course->semester, course->description, course->counterOfStudents);
 }
 
 // Maybe put all of the printf's in here to use them in the files

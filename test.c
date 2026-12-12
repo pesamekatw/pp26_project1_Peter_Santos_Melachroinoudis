@@ -2,33 +2,26 @@
 
 int initArrayCourses(darr_t *array); // done 
 void readCourses(darr_t *array); // done
-void printfCourse(course_t *course); // done
+int compareCourseId(const void* a, const void* b);
 
 darr_t *courseArray = 0;
 
 // Done
 
 int main(){
-    darr_t *studentArray= constructDarr();
-    initArrayStudent(studentArray);
-    readStudents(studentArray);
+    darr_t *courseArray= constructDarr();
+    initArrayCourses(courseArray);
+    readCourses(courseArray);
 
-    student_t *students = (student_t *)studentArray->array;
+    course_t *courses = (course_t *)courseArray->array;
 
-    qsort(studentArray->array, studentArray->size, sizeof(student_t), compareStudentId);
+    for(int i = 0; i <courseArray->size; i++){
+        printfCourse(&courses[i]);
+    }        
 
-    printf("After sorting\n");
-
-    for(int i = 0; i <studentArray->size; i++){
-        printfStudent(&students[i]);
-    }
-
-    free(studentArray->array);
-    free(studentArray);
+    free(courseArray->array);
+    free(courseArray);
     
-    // darr_t *courseArray = constructDarr();
-    // initArrayCourses(courseArray);
-    // // readCourses(courseArray);
     return 0;
 }
 
@@ -40,6 +33,18 @@ int initArrayCourses(darr_t *array){
     return 1;
 }
 
+int compareCourseId(const void* a, const void* b){
+    const course_t *courseA = (const course_t* )a;
+    const course_t *courseB = (const course_t* )b;
+
+    if(courseA->courseId < courseB->courseId){
+        return -1;
+    }else if(courseA->courseId > courseB->courseId){
+        return 1;
+    }else{
+        return 0;
+    }
+}
 
 void readCourses(darr_t *array){
     FILE *fp = fopen("./courses.txt", "r");
@@ -60,29 +65,24 @@ void readCourses(darr_t *array){
         course_t *current = &courses[array->size];
 
         char *token = strtok(buffer, ",");
-        current->courseId = (unsigned int)atoi(token);
+        current->courseId = (int)atoi(token);
 
         token = strtok(NULL, ",");
         snprintf(current->title, BUFFER_SIZE, "%s", token);
 
         token = strtok(NULL, ",");
-        current->semester = (unsigned int)atoi(token);
+        current->semester = (int)atoi(token);
 
         token = strtok(NULL, ",");
         snprintf(current->description, BUFFER_SIZE, "%s", token);
 
         token = strtok(NULL, ",");
-        current->counterOfStudents = (unsigned int)atoi(token); 
+        current->counterOfStudents = (int)atoi(token); 
 
-        // array->size++; 
-
-        printfCourse(&courses[array->size++]);
+        array->size++;
+        qsort(array->array, array->size, sizeof(course_t), compareCourseId);
 
     }
-}
-
-void printfCourse(course_t *course){
-    printf("%d, %s, %u, %s, %d\n", course->courseId, course->title, course->semester, course->description, course->counterOfStudents);
 }
 
 // In progrress

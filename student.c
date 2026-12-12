@@ -7,12 +7,23 @@ void getStudentInfo(const student_t *student);
 void checkStudentExist(const student_t *student);
 int authorizeStudent(const student_t *student);
 int binarySearchStudents(student_t *array, int size, int key);
-
+void saveStudents(daddr_t *array);
 
 darr_t *studentArray = 0;
 
 int main(){
+    darr_t *studentArray= constructDarr();
+    initArrayStudents(studentArray);
+    readStudents(studentArray);
 
+    student_t *students = (student_t *)studentArray->array;
+
+    for(int i = 0; i <studentArray->size; i++){
+        printfStudent(&students[i]);
+    }        
+
+    free(studentArray->array);
+    free(studentArray);
 
     return 0;
 }
@@ -55,9 +66,8 @@ void readStudents(darr_t *array){ // am , name , surname, semester,
         token = strtok(NULL, ",");
         current->semester = atoi(token);
 
-        qsort(studentArray->array, studentArray->size, sizeof(student_t), compareStudentId);
-
-        printfStudent(&students[array->size++]);
+        array->size++;
+        qsort(array->array, array->size, sizeof(student_t), compareStudentId);
     }
     fclose(fp);
 }

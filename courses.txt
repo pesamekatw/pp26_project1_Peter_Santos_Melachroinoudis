@@ -1,98 +1,98 @@
-01106, Biochemistry & Physiology, 1, Lorem ipsum, 45
-01201, Calculus I, 1, Lorem ipsum and such, 68
-01302, Discrete Mathematics, 1, Lorem ipsum, 54
-01401, English for Academic Purposes Ι, 1, Lorem ipsum and such, 40
-01504, Introduction to Informatics, 1, Lorem ipsum, 72
-01603, Introduction to Programming, 1, Lorem ipsum and such, 79
-03482, Linear Algebra, 1, Lorem ipsum, 32
-02105, Biology Ι, 2, Lorem ipsum, 51
-02201, Calculus II, 2, Lorem ipsum and such, 62
-02304, Digital Design, 2, Lorem ipsum, 58
-02401, English for Academic Purposes ΙΙ, 2, Lorem ipsum and such, 37
-02506, Introduction to Biomedical Technology, 2, Lorem ipsum, 49
-02603, Object Oriented Programming, 2, Lorem ipsum and such, 66
-02705, Physics, 2, Lorem ipsum, 55
-07583, Advanced Programming, 3, Lorem ipsum and such, 61
-03205, Biology II, 3, Lorem ipsum, 44
-03304, Computer Architecture, 3, Lorem ipsum and such, 59
-03403, Electronics Principles, 3, Lorem ipsum, 52
-03501, English Terminology for Computer Science, 3, Lorem ipsum and such, 33
-03602, Probability and Elementary Statistics, 3, Lorem ipsum, 60
-04106, Biostatistics, 4, Lorem ipsum, 43
-04201, Computer Networks, 4, Lorem ipsum and such, 57
-04302, Data Structures, 4, Lorem ipsum, 64
-04401, English Biomedical Terminology, 4, Lorem ipsum and such, 29
-04503, Operating Systems, 4, Lorem ipsum, 53
-04604, Signals and Systems, 4, Lorem ipsum and such, 48
-05111, Anatomy and Physiology, 5, Lorem ipsum, 46
-05204, Bioinformatics I, 5, Lorem ipsum and such, 38
-05301, Databases, 5, Lorem ipsum, 63
-05403, Digital Biosignal Processing, 5, Lorem ipsum and such, 35
-05503, Information Theory and Coding, 5, Lorem ipsum, 41
-05606, Internet Application Technologies, 5, Lorem ipsum and such, 56
-05702, Introduction to Telecommunications, 5, Lorem ipsum, 47
-05811, Matrix Analysis, 5, Lorem ipsum and such, 31
-05918, Medical Information Systems, 5, Lorem ipsum, 39
-05109, Microprocessors, 5, Lorem ipsum and such, 50
-05110, Numerical Analysis, 5, Lorem ipsum, 36
-05122, Pattern Recognition, 5, Lorem ipsum and such, 42
-05128, Theory of Computation, 5, Lorem ipsum, 45
-06105, Algorithms and Complexity, 6, Lorem ipsum, 54
-06210, Anatomy and Physiology II, 6, Lorem ipsum and such, 34
-06303, Applied Mathematics, 6, Lorem ipsum, 30
-06405, Bioinformatics II, 6, Lorem ipsum and such, 28
-06506, Biomedical Image Analysis, 6, Lorem ipsum, 37
-06601, Computational Intelligence, 6, Lorem ipsum and such, 44
-06707, Computer Graphics, 6, Lorem ipsum, 49
-06807, Digital Communications, 6, Lorem ipsum and such, 33
-06908, Embedded Systems, 6, Lorem ipsum, 46
-06106, Systems Analysis And Design, 6, Lorem ipsum and such, 41
-06109, Technology of Medical Equipment, 6, Lorem ipsum, 32
-07116, Advanced Topics in Software Engineering, 7, Lorem ipsum, 36
-07210, Computer Vision, 7, Lorem ipsum and such, 42
-07311, Cryptography, 7, Lorem ipsum, 38
-07412, Fractal and computational geometry, 7, Lorem ipsum and such, 22
-07518, Functional Genomics, 7, Lorem ipsum, 27
-07609, Genetics of Inherited Diseases – Population Genetics, 7, Lorem ipsum and such, 25
-07702, Graph Theory, 7, Lorem ipsum, 31
-07804, Human Computer Interaction, 7, Lorem ipsum and such, 45
-07919, Introduction to Robotic Systems, 7, Lorem ipsum, 39
-07105, Medical Decision Support Systems, 7, Lorem ipsum and such, 33
-07113, Medical Imaging Systems, 7, Lorem ipsum, 29
-07115, Special Topics in Computational Biology, 7, Lorem ipsum and such, 21
-07114, Statistical Quality Control and Reliability Theory, 7, Lorem ipsum, 24
-07117, Systems Biology, 7, Lorem ipsum and such, 26
-07119, Telemedicine, 7, Lorem ipsum, 30
-08111, Automatic Control Systems and Applications in Biomedicine, 8, Lorem ipsum, 28
-08208, Bioethics & Research Methodology, 8, Lorem ipsum and such, 47
-08315, Computational Biology, 8, Lorem ipsum, 25
-08414, Computer Systems Security, 8, Lorem ipsum and such, 43
-08501, Data Mining & Knowledge Discovery, 8, Lorem ipsum, 51
-08617, Deep Learning, 8, Lorem ipsum and such, 58
-08718, Distributed Systems, 8, Lorem ipsum, 37
-08808, Health care Systems Management and Administration, 8, Lorem ipsum and such, 34
-08906, Health Economics, 8, Lorem ipsum, 31
-08112, Integrated Systems, 8, Lorem ipsum and such, 29
-08103, Linked Computing and Data Systems, 8, Lorem ipsum, 23
-08119, Medical Information Systems II, 8, Lorem ipsum and such, 27
-08120, Operational Research, 8, Lorem ipsum and such, 35
-08107, Simulation of Biological Systems, 8, Lorem ipsum, 26
-08125, Special Topics in Biostatistics, 8, Lorem ipsum, 19
-08129, Special Topics in Molecular Biology and Genοmics, 8, Lorem ipsum, 22
-08130, Special Topics in Signal and Image Processing and Analysis, 8, Lorem ipsum and such, 24
-08113, Theory of Programming Languages, 8, Lorem ipsum, 28
-08116, Wireless Communication Systems, 8, Lorem ipsum and such, 33
-00573, Cognitive Neuropsychology and Educational Practice, 0, Lorem ipsum, 18
-00111, Development of Business Plans, 0, Lorem ipsum and such, 26
-00105, Educational Assessment, 0, Lorem ipsum, 21
-00102, General Pedagogy, 0, Lorem ipsum and such, 24
-00104, ICT in Education, 0, Lorem ipsum, 29
-00771, Internship – Teaching Modules Informatics in Primary Education, 0, Lorem ipsum and such, 15
-00871, Internship – Teaching Modules Informatics in Secondary Education, 0, Lorem ipsum, 17
-00110, Introduction to Entrepreneurship, 0, Lorem ipsum and such, 32
-00571, Introduction to Neuropsychology, 0, Lorem ipsum, 23
-00673, Neuropsychology of Learning Disabilities: cause and interventions within the classroom, 0, Lorem ipsum and such, 20
-00672, Neuropsycology of Learning and human development, 0, Lorem ipsum and such, 19
-00109, Practical Exercise, 0, Lorem ipsum and such, 35
-00101, Sociology of Education, 0, Lorem ipsum, 22
-00107, Teaching methods in informatics, 0, Lorem ipsum and such, 25
+01106, Biochemistry & Physiology, 1, Cellular chemistry and organ function, 45
+01201, Calculus I, 1, Limits, derivatives, and basic integrals, 68
+01302, Discrete Mathematics, 1, Logic, sets, and combinatorics, 54
+01401, English for Academic Purposes Ι, 1, Academic reading and writing, 40
+01504, Introduction to Informatics, 1, Computing fundamentals and systems, 72
+01603, Introduction to Programming, 1, Core coding and problem-solving, 79
+03482, Linear Algebra, 1, Vectors, matrices, and spaces, 32
+02105, Biology Ι, 2, Cells, genetics, and evolution, 51
+02201, Calculus II, 2, Integration methods and series, 62
+02304, Digital Design, 2, Logic gates and circuits, 58
+02401, English for Academic Purposes ΙΙ, 2, Research writing and presentations, 37
+02506, Introduction to Biomedical Technology, 2, Medical devices and instrumentation, 49
+02603, Object Oriented Programming, 2, Classes, inheritance, and encapsulation, 66
+02705, Physics, 2, Mechanics, waves, and electromagnetism, 55
+07583, Advanced Programming, 3, Patterns, concurrency, and design, 61
+03205, Biology II, 3, Organismal structure and diversity, 44
+03304, Computer Architecture, 3, Processors, memory, and instruction, 59
+03403, Electronics Principles, 3, Diodes, transistors, and amplifiers, 52
+03501, English Terminology for Computer Science, 3, Computing vocabulary and communication, 33
+03602, Probability and Elementary Statistics, 3, Distributions, inference, and hypothesis, 60
+04106, Biostatistics, 4, Statistical analysis in biology, 43
+04201, Computer Networks, 4, Protocols, routing, and layers, 57
+04302, Data Structures, 4, Trees, graphs, and hashmaps, 64
+04401, English Biomedical Terminology, 4, Clinical and biomedical vocabulary, 29
+04503, Operating Systems, 4, Processes, threads, and scheduling, 53
+04604, Signals and Systems, 4, Continuous and discrete signals, 48
+05111, Anatomy and Physiology, 5, Human body systems function, 46
+05204, Bioinformatics I, 5, Sequence alignment and genomics, 38
+05301, Databases, 5, Relational models and SQL, 63
+05403, Digital Biosignal Processing, 5, Filtering and analyzing biosignals, 35
+05503, Information Theory and Coding, 5, Entropy, compression, and codes, 41
+05606, Internet Application Technologies, 5, Web architecture and protocols, 56
+05702, Introduction to Telecommunications, 5, Modulation and transmission basics, 47
+05811, Matrix Analysis, 5, Eigenvalues and matrix decompositions, 31
+05918, Medical Information Systems, 5, Health data and workflows, 39
+05109, Microprocessors, 5, Microcontrollers and assembly programming, 50
+05110, Numerical Analysis, 5, Numerical methods and approximation, 36
+05122, Pattern Recognition, 5, Classification and feature extraction, 42
+05128, Theory of Computation, 5, Automata, grammars, and computability, 45
+06105, Algorithms and Complexity, 6, Algorithm design and analysis, 54
+06210, Anatomy and Physiology II, 6, Advanced systems and regulation, 34
+06303, Applied Mathematics, 6, Differential equations and transforms, 30
+06405, Bioinformatics II, 6, Pathway and structural analysis, 28
+06506, Biomedical Image Analysis, 6, Segmentation and medical imaging, 37
+06601, Computational Intelligence, 6, Neural networks and heuristics, 44
+06707, Computer Graphics, 6, Rendering, shaders, and geometry, 49
+06807, Digital Communications, 6, Digital modulation and noise, 33
+06908, Embedded Systems, 6, Real-time hardware and firmware, 46
+06106, Systems Analysis And Design, 6, Requirements, modeling, and architecture, 41
+06109, Technology of Medical Equipment, 6, Clinical equipment operation safety, 32
+07116, Advanced Topics in Software Engineering, 7, Modern engineering and practices, 36
+07210, Computer Vision, 7, Visual recognition and tracking, 42
+07311, Cryptography, 7, Encryption, hashing, and keys, 38
+07412, Fractal and computational geometry, 7, Fractals and geometric algorithms, 22
+07518, Functional Genomics, 7, Gene expression and regulation, 27
+07609, Genetics of Inherited Diseases – Population Genetics, 7, Inheritance and allele frequencies, 25
+07702, Graph Theory, 7, Graphs, paths, and connectivity, 31
+07804, Human Computer Interaction, 7, Usability, interfaces, and interaction, 45
+07919, Introduction to Robotic Systems, 7, Kinematics, sensors, and control, 39
+07105, Medical Decision Support Systems, 7, Clinical reasoning and models, 33
+07113, Medical Imaging Systems, 7, MRI, CT, and ultrasound, 29
+07115, Special Topics in Computational Biology, 7, Emerging computational biology research, 21
+07114, Statistical Quality Control and Reliability Theory, 7, Process control and reliability, 24
+07117, Systems Biology, 7, Biological networks and modeling, 26
+07119, Telemedicine, 7, Remote care and telehealth, 30
+08111, Automatic Control Systems and Applications in Biomedicine, 8, Feedback control in biomedicine, 28
+08208, Bioethics & Research Methodology, 8, Research ethics and design, 47
+08315, Computational Biology, 8, Modeling complex biological data, 25
+08414, Computer Systems Security, 8, System hardening and defense, 43
+08501, Data Mining & Knowledge Discovery, 8, Extracting patterns from data, 51
+08617, Deep Learning, 8, Deep neural network architectures, 58
+08718, Distributed Systems, 8, Consensus, replication, and scale, 37
+08808, Health care Systems Management and Administration, 8, Healthcare operations and policy, 34
+08906, Health Economics, 8, Healthcare markets and costs, 31
+08112, Integrated Systems, 8, System integration and interfaces, 29
+08103, Linked Computing and Data Systems, 8, Linked data and semantics, 23
+08119, Medical Information Systems II, 8, Advanced clinical information systems, 27
+08120, Operational Research, 8, Optimization and decision modeling, 35
+08107, Simulation of Biological Systems, 8, Simulating dynamic biological processes, 26
+08125, Special Topics in Biostatistics, 8, Advanced biostatistical methods topics, 19
+08129, Special Topics in Molecular Biology and Genοmics, 8, Molecular and genomics topics, 22
+08130, Special Topics in Signal and Image Processing and Analysis, 8, Signal and image topics, 24
+08113, Theory of Programming Languages, 8, Semantics, types, and compilers, 28
+08116, Wireless Communication Systems, 8, Wireless channels and protocols, 33
+00573, Cognitive Neuropsychology and Educational Practice, 0, Cognition and classroom learning, 18
+00111, Development of Business Plans, 0, Business planning and strategy, 26
+00105, Educational Assessment, 0, Evaluating learning and outcomes, 21
+00102, General Pedagogy, 0, Teaching methods and theory, 24
+00104, ICT in Education, 0, Educational technology and tools, 29
+00771, Internship – Teaching Modules Informatics in Primary Education, 0, Primary school teaching practice, 15
+00871, Internship – Teaching Modules Informatics in Secondary Education, 0, Secondary school teaching practice, 17
+00110, Introduction to Entrepreneurship, 0, Starting new ventures ideas, 32
+00571, Introduction to Neuropsychology, 0, Brain behavior relationships basics, 23
+00673, Neuropsychology of Learning Disabilities: cause and interventions within the classroom, 0, Learning disabilities and interventions, 20
+00672, Neuropsycology of Learning and human development, 0, Cognitive growth and learning, 19
+00109, Practical Exercise, 0, Hands-on applied coursework practice, 35
+00101, Sociology of Education, 0, Social roles in education, 22
+00107, Teaching methods in informatics, 0, Informatics pedagogy and instruction, 25
