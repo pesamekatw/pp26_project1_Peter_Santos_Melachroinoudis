@@ -24,10 +24,10 @@ typedef struct node{ // used for the scores
     struct node *next;
 }node_t;
 
-typedef struct DynamicList{
+typedef struct LinkedList{
     node_t *head;
     node_t *end; 
-}dlist_t;
+}list_t;
 
 typedef struct Course {
     int courseId;

@@ -30,11 +30,6 @@ in order to sort the scores list.
 */
 
 
-
-
-
-
-
 int main(){
 
 
