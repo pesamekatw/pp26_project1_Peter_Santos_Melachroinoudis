@@ -8,6 +8,7 @@ void checkStudentExist(const student_t *student);
 int authorizeStudent(const student_t *student);
 int binarySearchStudents(student_t *array, int size, int key);
 
+
 darr_t *studentArray = 0;
 
 int main(){
