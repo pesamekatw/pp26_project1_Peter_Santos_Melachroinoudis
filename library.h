@@ -73,4 +73,12 @@ int updateCourseAttendance(course_t *array);
 void removeCourseForStudent(const student_t *student, const course_t *course);
 void saveCourses(daddr_t *array);
 
+// Score
+int initListScore(dlist_t *list);
+void readScores(dlist_t *list);
+void removeScorePerCourse(const student_t *student, const course_t *course);
+void updateScorePerCourse(const student_t *student, const course_t *course);
+void getScoreInfo(const student_t *student);
+float getMedian(const student_t *student); 
+
 // Maybe put all of the printf's in here to use them in the files

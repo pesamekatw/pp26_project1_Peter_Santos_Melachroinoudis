@@ -32,7 +32,7 @@ int initArrayStudents(darr_t *array){
 }
 
 void readStudents(darr_t *array){ // am , name , surname, semester, 
-    FILE *fp = fopen("./students.txt", "r");
+    FILE *fp = fopen("./data/students.txt", "r");
     char buffer[BUFFER_SIZE];
 
     while(fgets(buffer, sizeof(buffer), fp)){
@@ -120,7 +120,7 @@ int binarySearchStudents(student_t *array, int size, int key){
 }
 
 void readCourses(darr_t *array){
-    FILE *fp = fopen("./courses.txt", "r");
+    FILE *fp = fopen("./data/courses.txt", "r");
     char buffer[BUFFER_SIZE];
 
     while(fgets(buffer, sizeof(buffer), fp)){
