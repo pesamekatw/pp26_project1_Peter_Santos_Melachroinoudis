@@ -17,7 +17,7 @@ int main(argc, char *argv[]){
 #if QUERY_ID == 1
 // enter details 
 /*
-    
+
 */
 #elif QUERY_ID == 2
 // update details
