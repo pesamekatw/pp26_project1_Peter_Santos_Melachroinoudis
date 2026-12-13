@@ -69,3 +69,63 @@ char *createPacket(int queryId, const char *parametersBuffer){ // <Query><Parame
     snrpintf(packet, BUFFER_SIZE, "%d | %s", queryId, parametersBuffer);
     return packet;
 }
+
+int createQuery(int queryId, char *parametersBuffer){
+    char firstParameter[BUFFER_SIZE];
+    char secondParameter[BUFFER_SIZE];
+    char thirdParameter[BUFFER_SIZE];
+    char fourthParameter[BUFFER_SIZE];
+    char fifthParameter[BUFFER_SIZE];
+
+    swtich(queryId){
+        case 1:
+            readLine("AM: ", firstParameter, sizeof(firstParameter));
+            readLine("Name: ", secondParameter, sizeof(secondParameter));
+            readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
+            readLine("Year: ", fourthParameter, sizeof(fourthParameter));
+            snprintf(parametersBuffer, BUFFER_SIZE, "1 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+        case 2:
+            readLine("AM: ", firstParameter, sizeof(firstParameter));
+            readLine("Name: ", secondParameter, sizeof(secondParameter));
+            readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
+            readLine("Year: ", fourthParameter, sizeof(fourthParameter));
+            snprintf(parametersBuffer, BUFFER_SIZE, "2 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+        case 3:
+            readLine("AM: ", firstParameter, sizeof(firstParameter));
+            snprintf(parametersBuffer, BUFFER_SIZE, "3 %s\n", firstParameter);
+        case 4:
+            // i have to show the courses based on the year and the have the student select
+        case 5:
+            // the student can only change the description of the course based on his preferences and nothing else
+        case 6:
+            // remove the course for only him
+        case 7:
+            // enter score for course with the studentId and the courseId
+        case 8:
+            // update only the score, and the new update would count as a try
+        case 9:
+            // delete the score for the student
+        case 10:
+            // scores of the student for all the courses
+        case 11:
+            // get courseId 
+        case 0:
+            // exit 
+        default:
+            return 0;
+    }
+
+}
+
+void readLine(const char *prompt, char *string, size_t stringSize){
+    printf("%s", prompt);
+    fflush(stdout);
+    if(!fgets(string, (int)stringSize, stdin)){
+        string[0] = '\0';
+        return;
+    }
+    int stringLength = strlen(string);
+    if(stringLength > 0 && string[stringLength - 1] == '\n'){
+        string[stringLength - 1] = '\0';
+    }
+}
