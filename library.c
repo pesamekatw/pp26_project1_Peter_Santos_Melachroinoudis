@@ -1,31 +1,26 @@
 #include "library.h"
 
-int initArrayStudents(darr_t *array);
-void readStudents(darr_t *array);
-int compareStudentId(const void* a, const void* b);
-void getStudentInfo(const student_t *student);
-void checkStudentExist(const student_t *student);
-int authorizeStudent(const student_t *student);
-int binarySearchStudents(student_t *array, int size, int key);
-void saveStudents(daddr_t *array);
+int init_arr(darr_t *array){
+    array->array = malloc(sizeof(int)*INIT_CAP);
+    if (array->array == NULL) return 0; 
+    array->capacity = INIT_CAP;
+    array->size = 0;
+    return 1;
+}
 
-darr_t *studentArray = 0;
+darr_t* constructDarr(){
+    darr_t *array;
+    array = malloc(sizeof(darr_t));
+    if (array == NULL) exit(1);
+    if (init_arr(array)) return array;
+}
 
-int main(){
-    darr_t *studentArray= constructDarr();
-    initArrayStudents(studentArray);
-    readStudents(studentArray);
+void printfStudent(const student_t *student){
+    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->semester);
+}
 
-    student_t *students = (student_t *)studentArray->array;
-
-    for(int i = 0; i <studentArray->size; i++){
-        printfStudent(&students[i]);
-    }        
-
-    free(studentArray->array);
-    free(studentArray);
-
-    return 0;
+void printfCourse(course_t *course){
+    printf("%d, %s, %d, %s, %d\n", course->courseId, course->title, course->semester, course->description, course->counterOfStudents);
 }
 
 int initArrayStudents(darr_t *array){
@@ -124,3 +119,43 @@ int binarySearchStudents(student_t *array, int size, int key){
     return -1;
 }
 
+void readCourses(darr_t *array){
+    FILE *fp = fopen("./courses.txt", "r");
+    char buffer[BUFFER_SIZE];
+
+    while(fgets(buffer, sizeof(buffer), fp)){
+        buffer[strcspn(buffer, "\n")] = '\0';
+        if(buffer[0] == '\0') continue;
+
+        if(array->size == (size_t)array->capacity){
+            int newCapacity = array->capacity*INIT_CAP;
+            void *tmp = realloc(array->array, sizeof(course_t) * newCapacity);
+            array->array = tmp;
+            array->capacity = newCapacity;
+        }
+
+        course_t *courses = (course_t *)array->array;
+        course_t *current = &courses[array->size];
+
+        char *token = strtok(buffer, ",");
+        current->courseId = (unsigned int)atoi(token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->title, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        current->semester = (unsigned int)atoi(token);
+
+        token = strtok(NULL, ",");
+        snprintf(current->description, BUFFER_SIZE, "%s", token);
+
+        token = strtok(NULL, ",");
+        current->counterOfStudents = (unsigned int)atoi(token); 
+
+        // array->size++; 
+
+        // add the qsort for studentId first then courseId
+        printfCourse(&courses[array->size++]);
+
+    }
+}

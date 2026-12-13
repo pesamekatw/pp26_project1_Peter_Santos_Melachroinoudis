@@ -51,27 +51,26 @@ typedef struct Score {
     float grade; // 8.6 *see if there is a round to the first decimal.
 }score_t;
 
-int init_arr(darr_t *array){
-    array->array = malloc(sizeof(int)*INIT_CAP);
-    if (array->array == NULL) return 0; 
-    array->capacity = INIT_CAP;
-    array->size = 0;
-    return 1;
-}
 
-darr_t* constructDarr(){
-    darr_t *array;
-    array = malloc(sizeof(darr_t));
-    if (array == NULL) exit(1);
-    if (init_arr(array)) return array;
-}
+// Student
+int initArrayStudents(darr_t *array);
+void readStudents(darr_t *array);
+int compareStudentId(const void* a, const void* b);
+void getStudentInfo(const student_t *student);
+void checkStudentExist(const student_t *student);
+int authorizeStudent(const student_t *student);
+int binarySearchStudents(student_t *array, int size, int key);
+void saveStudents(daddr_t *array);
 
-void printfStudent(const student_t *student){
-    printf("%d, %s, %s, %d\n", student->studentId, student->name, student->surname, student->semester);
-}
-
-void printfCourse(course_t *course){
-    printf("%d, %s, %d, %s, %d\n", course->courseId, course->title, course->semester, course->description, course->counterOfStudents);
-}
+// Course
+void readCourses(darr_t *array);
+int initArrayCourse(darr_t *array);
+int compareCourseId(const void* a, const void* b);
+void getCourseInfo(const course_t *course);
+void checkCourseExist(const course_t *course);
+int binarySearchCourse(course_t *array);
+int updateCourseAttendance(course_t *array);
+void removeCourseForStudent(const student_t *student, const course_t *course);
+void saveCourses(daddr_t *array);
 
 // Maybe put all of the printf's in here to use them in the files
