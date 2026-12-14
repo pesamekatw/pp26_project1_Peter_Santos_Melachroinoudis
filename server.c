@@ -1,51 +1,46 @@
 #include "library.h"
 
-int initArrayStudents(darr_t *array);
-int initArrayCourses(darr_t *array); 
-int initArrayScore(darr_t *array);
-darr_t* constructDarr();
-void readStudents(darr_t *array);
-int compareStudentId(const void* a, const void* b);
-// Global declarations 
 
-darr_t *studentArray = 0;
-
-/*
-
-Server Side of Socket
-    {
-        - Create a socket; (socket())
-        - Bind the socket; (bind())
-        - Listen for connections; (listen())
-        - Accept a client connection; (accept())
-    }
-
-*/
 int main(){
 
-    char serverMessage[255] = "Message from the server";
+    char serverMessage[255] = "Message from the server\n";
     char clientMessage[255];
-
-    int serverSocket = socket(AF_INET, SOCK_STREAM, 0);
-    if(serverSocket == -1){
-        perror("Couldn't create the server socket");
-        return -1;
-    }
+    int serverSocket;
+    int opt = 1;
 
     struct sockaddr_in serverAddress;
     serverAddress.sin_family = AF_INET;
     serverAddress.sin_port = htons(8000);
-    serverAddress.sin_addr.s_addr = INADDR_ANY;
-    // pid_t pid;
+    serverAddress.sin_addr.s_addr = htonl(INADDR_ANY);
 
-    if(bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) == -1){
-        perror("Couldn't bind the server socket");
+    
+    serverSocket = socket(AF_INET, SOCK_STREAM, 0);
+    if(serverSocket == -1){
+        perror("Couldn't create the server socket");
         return -1;
+    }else{
+        printf("Server socket was succesfully created\n");
     }
 
-    if(listen(serverSocket, NUMBER_OF_CLIENTS) == -1){
+    if(setsockopt(serverSocket, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &opt, sizeof(opt))) {
+        perror("Coudln't use the same address or port");
+        return -1;
+    }else{
+        printf("Socket options have been set\n");
+    }
+
+    if(bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) != 0){
+        perror("Couldn't bind the server socket");
+        return -1;
+    }else{
+        printf("Server socket was succesfully binded\n");
+    }
+
+    if(listen(serverSocket, NUMBER_OF_CLIENTS) != 0){
         perror("Couldn't listen for clients");
         return -1;
+    }else{
+        printf("Server socket is listening...\n");
     }
 
     while(1){
@@ -54,10 +49,13 @@ int main(){
             perror("Couldn't accept the client");
             return -1;
         }
-        recv(clientSocket, clientMessage, sizeof(clientMessage), 0);
+        recv(clientSocket, clientMessage, sizeof(clientMessage)-1, 0);
         printf("%s", clientMessage);
-        send(clientSocket, serverMessage, sizeof(serverMessage),0);
+        send(clientSocket, serverMessage, strlen(serverMessage), 0);
+        close(clientSocket);
     }
+    close(serverSocket);
+    close(8000);
     return 0;
 }
 
