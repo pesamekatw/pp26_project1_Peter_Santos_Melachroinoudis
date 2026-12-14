@@ -159,3 +159,19 @@ void readCourses(darr_t *array){
 
     }
 }
+
+
+// Functios we need 
+
+void addStudent(darr_t *array, student_t *student){
+    int newCapacity = array->capacity*INIT_CAP;
+    void *tmp = realloc(array->array, sizeof(student_t) * newCapacity);
+    array->array = tmp;
+    array->capacity = newCapacity;
+
+    
+
+    array->array[array->size+1] = student;
+    array->size++;
+}
+

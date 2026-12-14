@@ -1,6 +1,7 @@
 # Student Database in C
 ### This is part of my course: Advanced Programming. Below you will find the brief of the project in Greek and English. I am documenting the development of the project in my yt channel [pesamekatw](https://www.youtube.com/@pesamekatw)!
 
+![](image.png "Visual Implementation")
 
 ### Ελληνικά:
 

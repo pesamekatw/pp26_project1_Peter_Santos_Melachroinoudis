@@ -2,7 +2,7 @@
 
 // void sendPacket(int questionId, char ...parameters);
 int showMenu();
-
+void readLine(const char *prompt, char *string, size_t stringSize);
 
 /*
 - Client has to establish a connection between him and the server
@@ -15,6 +15,8 @@ int showMenu();
 
 int main(){
 
+    char *serverMessage;
+    char clientMessage[255] = "Sending to the server";
 
     int clientSocket = socket(AF_INET, SOCK_STREAM, 0);
     struct sockaddr_in serverAddress;
@@ -23,19 +25,17 @@ int main(){
     serverAddress.sin_addr.s_addr = INADDR_ANY;
 
     int checkForConnection = connect(clientSocket, (struct sockaddr *)&serverAddress, sizeof(serverAddress));
-
     if(checkForConnection == -1){
-        printf("Client: Error: The connection failed\n");
-    } else {
-        char stringData[255];
+        perror("Couldn't connect with the server\n");
+        return -1;
+    } 
 
-        recv(clientSocket, stringData, sizeof(stringData), 0);
-        printf("Message: %s\n", stringData);
+    if(send(clientSocket, clientMessage, sizeof(clientMessage), 0) == -1){
+        perror("Could't send the message to the server");
+        return -1;
     }
-
-    int toServer = send(clientSocket, result, sizeof(result, 0));
-
-    close(clientSocket);
+    recv(clientSocket, serverMessage, sizeof(serverAddress), 0);
+    printf("%s", serverMessage);
     return 0;
 }
 
@@ -64,35 +64,30 @@ int showMenu(){
 
 /* In the packet there should always be the student Id in the parametersBuffer*/
 
-char *createPacket(int queryId, const char *parametersBuffer){ // <Query><Parameters>
-    char *packet = malloc(BUFFER_SIZE);
-    snrpintf(packet, BUFFER_SIZE, "%d | %s", queryId, parametersBuffer);
-    return packet;
-}
 
-int createQuery(int queryId, char *parametersBuffer){
+int createQuery(int queryId, char *buffer){
     char firstParameter[BUFFER_SIZE];
     char secondParameter[BUFFER_SIZE];
     char thirdParameter[BUFFER_SIZE];
     char fourthParameter[BUFFER_SIZE];
     char fifthParameter[BUFFER_SIZE];
 
-    swtich(queryId){
+    switch(queryId){
         case 1:
             readLine("AM: ", firstParameter, sizeof(firstParameter));
             readLine("Name: ", secondParameter, sizeof(secondParameter));
             readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
             readLine("Year: ", fourthParameter, sizeof(fourthParameter));
-            snprintf(parametersBuffer, BUFFER_SIZE, "1 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+            snprintf(buffer, BUFFER_SIZE, "1 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
         case 2:
             readLine("AM: ", firstParameter, sizeof(firstParameter));
             readLine("Name: ", secondParameter, sizeof(secondParameter));
             readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
             readLine("Year: ", fourthParameter, sizeof(fourthParameter));
-            snprintf(parametersBuffer, BUFFER_SIZE, "2 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+            snprintf(buffer, BUFFER_SIZE, "2 %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
         case 3:
             readLine("AM: ", firstParameter, sizeof(firstParameter));
-            snprintf(parametersBuffer, BUFFER_SIZE, "3 %s\n", firstParameter);
+            snprintf(buffer, BUFFER_SIZE, "3 %s\n", firstParameter);
         case 4:
             // i have to show the courses based on the year and the have the student select
         case 5:

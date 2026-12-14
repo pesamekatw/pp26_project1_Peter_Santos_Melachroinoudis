@@ -23,56 +23,41 @@ Server Side of Socket
 */
 int main(){
 
-    int serverSocket = socket(AF_INET, SOCK_STREAM, 0);
-
     char serverMessage[255] = "Message from the server";
+    char clientMessage[255];
+
+    int serverSocket = socket(AF_INET, SOCK_STREAM, 0);
+    if(serverSocket == -1){
+        perror("Couldn't create the server socket");
+        return -1;
+    }
 
     struct sockaddr_in serverAddress;
     serverAddress.sin_family = AF_INET;
     serverAddress.sin_port = htons(8000);
     serverAddress.sin_addr.s_addr = INADDR_ANY;
+    // pid_t pid;
 
-    bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
+    if(bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) == -1){
+        perror("Couldn't bind the server socket");
+        return -1;
+    }
 
-    listen(serverSocket, 1);
+    if(listen(serverSocket, NUMBER_OF_CLIENTS) == -1){
+        perror("Couldn't listen for clients");
+        return -1;
+    }
 
-    int clientSocket = accept(serverSocket, NULL, NULL);
-
-    send(clientSocket, serverMessage, sizeof(serverMessage), 0);
-
-    close(serverSocket);
+    while(1){
+        int clientSocket = accept(serverSocket, NULL, NULL);
+        if(clientSocket == -1){
+            perror("Couldn't accept the client");
+            return -1;
+        }
+        recv(clientSocket, clientMessage, sizeof(clientMessage), 0);
+        printf("%s", clientMessage);
+        send(clientSocket, serverMessage, sizeof(serverMessage),0);
+    }
     return 0;
 }
 
-/*In the functions of getting and updating i have to use dynamic arrays in order to store the data i read
-and for the functions with deletion lists*/
-
-
-// The init functions should be moved to their corresponding file
-int initArrayStudents(darr_t *array){
-    array->array = malloc(sizeof(student_t)*INIT_CAP);
-    if (array->array == NULL) return 0; 
-    array->capacity = INIT_CAP;
-    array->size = 0;
-    return 1;
-}
-
-int initArrayCourses(darr_t *array){
-    array->array = malloc(sizeof(course_t)*INIT_CAP);
-    if(array->array == NULL) return 0;
-    array->capacity = INIT_CAP;
-    array->size = 0;
-    return 1;
-}
-
-int initArrayScore(darr_t *array){
-    array->array = malloc(sizeof(score_t)*INIT_CAP);
-    if(array->array == NULL) return 0;
-    array->capacity = INIT_CAP;
-    array->size = 0;
-    return 1;
-}
-
-
-/*Before we create the dynamic arrays we have to read the files
-where the info is stored*/

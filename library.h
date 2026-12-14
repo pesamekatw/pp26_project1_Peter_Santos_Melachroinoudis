@@ -8,11 +8,11 @@
 #include <sys/types.h>
 #include <ctype.h>
 #include <string.h>
+#include <errno.h>
 
-#define BUFFER_SIZE 255
-#define MAX_DESCRIPTION 500
+#define BUFFER_SIZE 1024
 #define INIT_CAP 2
-
+#define NUMBER_OF_CLIENTS 4
 typedef struct DynamicArray{ // used for students and courses
     void* array;
     int capacity;
@@ -32,7 +32,7 @@ typedef struct LinkedList{
 typedef struct Course {
     int courseId;
     char title[BUFFER_SIZE];
-    char description[MAX_DESCRIPTION];
+    char description[BUFFER_SIZE];
     int semester;
     int counterOfStudents;
 }course_t;
@@ -61,6 +61,7 @@ void checkStudentExist(const student_t *student);
 int authorizeStudent(const student_t *student);
 int binarySearchStudents(student_t *array, int size, int key);
 void saveStudents(daddr_t *array);
+void addStudent(darr_t *array, student_t student);
 
 // Course
 void readCourses(darr_t *array);
@@ -74,8 +75,8 @@ void removeCourseForStudent(const student_t *student, const course_t *course);
 void saveCourses(daddr_t *array);
 
 // Score
-int initListScore(dlist_t *list);
-void readScores(dlist_t *list);
+int initListScore(list_t *list);
+void readScores(list_t *list);
 void removeScorePerCourse(const student_t *student, const course_t *course);
 void updateScorePerCourse(const student_t *student, const course_t *course);
 void getScoreInfo(const student_t *student);

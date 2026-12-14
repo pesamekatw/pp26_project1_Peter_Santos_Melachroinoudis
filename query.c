@@ -16,6 +16,12 @@
 int main(argc, char *argv[]){
 #if QUERY_ID == 1
 // enter details 
+darr_t *studentArray;
+student_t student;
+
+
+initArrayStudents(studentArray);
+
 /*
 
 */
