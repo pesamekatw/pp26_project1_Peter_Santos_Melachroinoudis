@@ -50,18 +50,29 @@ int main(){
             return -1;
         }
         pid = fork();
-        if(pid == -1){
-            perror("Couldn't create a child process");
-            return -1;
-        }else{
-            printf("Process: %d\n", pid);
+        if (pid == 0) {
+        close(serverSocket);
+
+        ssize_t bytesRead = recv(clientSocket, clientMessage, sizeof(clientMessage) - 1, 0);
+        if (bytesRead > 0) {
+            clientMessage[bytesRead] = '\0';
+            printf("Child (%d) received: %s", getpid(), clientMessage);
+            send(clientSocket, serverMessage, strlen(serverMessage), 0);
+        } else if (bytesRead < 0) {
+            perror("recv failed");
         }
 
-
-        recv(clientSocket, clientMessage, sizeof(clientMessage)-1, 0);
-        printf("%s", clientMessage);
-        send(clientSocket, serverMessage, strlen(serverMessage), 0);
         close(clientSocket);
+        return 0;
+    } else if (pid < 0) {
+        perror("Error in the fork");
+        close(clientSocket);
+        continue;
+    }
+
+    // Parent closes its copy of clientSocket and keeps listening
+    close(clientSocket);
+    waitpid(-1, NULL, WNOHANG);
     }
     close(serverSocket);
     return 0;

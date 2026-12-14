@@ -9,6 +9,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <errno.h>
+#include <sys/wait.h>
 
 #define BUFFER_SIZE 1024
 #define INIT_CAP 2
