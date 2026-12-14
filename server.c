@@ -7,13 +7,13 @@ int main(){
     char clientMessage[255];
     int serverSocket;
     int opt = 1;
+    pid_t pid;
 
     struct sockaddr_in serverAddress;
     serverAddress.sin_family = AF_INET;
-    serverAddress.sin_port = htons(8000);
+    serverAddress.sin_port = htons(PORT);
     serverAddress.sin_addr.s_addr = htonl(INADDR_ANY);
 
-    
     serverSocket = socket(AF_INET, SOCK_STREAM, 0);
     if(serverSocket == -1){
         perror("Couldn't create the server socket");
@@ -22,7 +22,7 @@ int main(){
         printf("Server socket was succesfully created\n");
     }
 
-    if(setsockopt(serverSocket, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &opt, sizeof(opt))) {
+    if(setsockopt(serverSocket, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &opt, sizeof(opt)) != 0) {
         perror("Coudln't use the same address or port");
         return -1;
     }else{
@@ -49,13 +49,21 @@ int main(){
             perror("Couldn't accept the client");
             return -1;
         }
+        pid = fork();
+        if(pid == -1){
+            perror("Couldn't create a child process");
+            return -1;
+        }else{
+            printf("Process: %d\n", pid);
+        }
+
+
         recv(clientSocket, clientMessage, sizeof(clientMessage)-1, 0);
         printf("%s", clientMessage);
         send(clientSocket, serverMessage, strlen(serverMessage), 0);
         close(clientSocket);
     }
     close(serverSocket);
-    close(8000);
     return 0;
 }
 

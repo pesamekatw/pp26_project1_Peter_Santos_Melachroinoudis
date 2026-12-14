@@ -13,6 +13,8 @@
 #define BUFFER_SIZE 1024
 #define INIT_CAP 2
 #define NUMBER_OF_CLIENTS 4
+#define PORT 8000
+
 typedef struct DynamicArray{ // used for students and courses
     void* array;
     int capacity;
