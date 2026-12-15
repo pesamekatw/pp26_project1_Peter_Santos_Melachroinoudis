@@ -12,6 +12,7 @@
 #include <sys/wait.h>
 
 #define BUFFER_SIZE 1024
+#define PARAMETER_SIZE 256
 #define INIT_CAP 2
 #define NUMBER_OF_CLIENTS 4
 #define PORT 8000

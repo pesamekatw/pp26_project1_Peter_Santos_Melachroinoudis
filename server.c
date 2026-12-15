@@ -51,24 +51,24 @@ int main(){
         }
         pid = fork();
         if (pid == 0) {
-        close(serverSocket);
+            close(serverSocket);
 
-        ssize_t bytesRead = recv(clientSocket, clientMessage, sizeof(clientMessage) - 1, 0);
-        if (bytesRead > 0) {
-            clientMessage[bytesRead] = '\0';
-            printf("Child (%d) received: %s", getpid(), clientMessage);
-            send(clientSocket, serverMessage, strlen(serverMessage), 0);
-        } else if (bytesRead < 0) {
-            perror("recv failed");
+            ssize_t bytesRead = recv(clientSocket, clientMessage, sizeof(clientMessage) - 1, 0);
+            if (bytesRead > 0) {
+                clientMessage[bytesRead] = '\0';
+                printf("Child (%d) received: %s", getpid(), clientMessage);
+                send(clientSocket, serverMessage, strlen(serverMessage), 0);
+            } else if (bytesRead < 0) {
+                perror("recv failed");
+            }
+
+            close(clientSocket);
+            return 0;
+        } else if (pid < 0) {
+            perror("Error in the fork");
+            close(clientSocket);
+            continue;
         }
-
-        close(clientSocket);
-        return 0;
-    } else if (pid < 0) {
-        perror("Error in the fork");
-        close(clientSocket);
-        continue;
-    }
 
     // Parent closes its copy of clientSocket and keeps listening
     close(clientSocket);
