@@ -7,6 +7,8 @@ int showMenu();
 char* createQuery(int queryId, char *buffer, int size);
 void readLine(const char *prompt, char *string, size_t stringSize);
 
+
+
 /*
 - Client has to establish a connection between him and the server
     {
@@ -16,10 +18,13 @@ void readLine(const char *prompt, char *string, size_t stringSize);
     }
 */
 
+
+
 int main(){
 
+
     char serverMessage[255];
-    char clientMessage[255] = "Message from client\n";
+    char *clientMessage;
 
     int clientSocket = socket(AF_INET, SOCK_STREAM, 0);
     struct sockaddr_in serverAddress;
@@ -35,10 +40,9 @@ int main(){
     while(1){
         int option;
         char buffer[BUFFER_SIZE];
-        char *newBuffer;
         option = showMenu();
-        newBuffer = createQuery(option, buffer, BUFFER_SIZE);
-        printf("%s", newBuffer);
+        clientMessage = createQuery(option, buffer, BUFFER_SIZE);
+        printf("%s", clientMessage);
         if(send(clientSocket, clientMessage, strlen(clientMessage), 0) == -1){
             perror("Could't send the message to the server");
             return -1;
@@ -49,22 +53,22 @@ int main(){
             printf("%s", serverMessage);
         }
         close(clientSocket);
-        return 0;
     }
+     return 0;
 }
 
 int showMenu(){
     int queryId = -1;
     char line[32];
 
-    printf("--------MENU--------\n");
+    printf("\n--------MENU--------\n");
     printf("0. Disconnect\n");
     printf("1. Enter details\n");
     printf("2. Update details\n");
     printf("3. Delete details\n");
     printf("4. Enter course\n");
     printf("5. Update courses\n");
-    printf("6. Delete Courses\n");
+    printf("6. Delete course\n");
     printf("7. Enter score\n");
     printf("8. Update score\n");
     printf("9. Delete score\n");
@@ -75,6 +79,7 @@ int showMenu(){
         return -1;
     }
     if(sscanf(line, "%d", &queryId) != 1 || queryId < 0 || queryId > 11) {
+        printf("Wrong Input: Enter a number 0-11\n");
         return -1;
     }
     return queryId;
@@ -84,37 +89,55 @@ int showMenu(){
 
 
 char* createQuery(int queryId, char *buffer, int size){
-    char firstParameter[PARAMETER_SIZE];
-    char secondParameter[PARAMETER_SIZE];
-    char thirdParameter[PARAMETER_SIZE];
-    char fourthParameter[PARAMETER_SIZE];
-    char fifthParameter[PARAMETER_SIZE];
+    char a[PARAMETER_SIZE];
+    char b[PARAMETER_SIZE];
+    char c[PARAMETER_SIZE];
+    char d[PARAMETER_SIZE];
+    char e[PARAMETER_SIZE];
+
+    darr_t courseArray;
+    initArrayCourses(&courseArray);
 
     switch(queryId){
         case 1:
-            readLine("AM: ", firstParameter, sizeof(firstParameter));
-            readLine("Name: ", secondParameter, sizeof(secondParameter));
-            readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
-            readLine("Year: ", fourthParameter, sizeof(fourthParameter));
-            snprintf(buffer, size, "1 | %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+            readLine("AM: ", a, sizeof(a));
+            readLine("Name: ", b, sizeof(b));
+            readLine("Surname: ", c, sizeof(c));
+            readLine("Year: ", d, sizeof(d));
+            snprintf(buffer, size, "1 | %s, %s, %s, %s\n", a, b, c, d);
             return buffer;
         case 2:
-            readLine("AM: ", firstParameter, sizeof(firstParameter));
-            readLine("Name: ", secondParameter, sizeof(secondParameter));
-            readLine("Surname: ", thirdParameter, sizeof(thirdParameter));
-            readLine("Year: ", fourthParameter, sizeof(fourthParameter));
-            snprintf(buffer, size, "2 | %s, %s, %s, %s\n", firstParameter, secondParameter, thirdParameter, fourthParameter);
+            readLine("AM: ", a, sizeof(a));
+            readLine("Name: ", b, sizeof(b));
+            readLine("Surname: ", c, sizeof(c));
+            readLine("Year: ", d, sizeof(d));
+            snprintf(buffer, size, "2 | %s, %s, %s, %s\n", a, b, c, d);
+            return buffer;
         case 3:
-            readLine("AM: ", firstParameter, sizeof(firstParameter));
-            snprintf(buffer, size, "3 | %s\n", firstParameter);
+            readLine("AM: ", a, sizeof(a));
+            snprintf(buffer, size, "3 | %s\n", a);
+            return buffer; // check what the user wants to change
         case 4:
-            // i have to show the courses based on the year and the have the student select
+            readCourses(&courseArray);
+            readLine("AM: ", a, sizeof(a));
+            readLine("Course AM: ", b, sizeof(b));
+            snprintf(buffer, size, "4 | %s, %s\n", a, b);
+            return buffer; // check if the student->year > course->semester ? yes : no
         case 5:
-            // the student can only change the description of the course based on his preferences and nothing else
-        case 6:
-            // remove the course for only him
+            readCourses(&courseArray);
+            readLine("Course AM: ", a, sizeof(a));
+            readLine("Add your description: ", b, sizeof(b));
+            snprintf(buffer, size, "5 | %s, %s\n", a, b);
+            return buffer; // check if the courseId exists
+        case 6: // deletion
+            list_t courseList; // stil haven't see nthe 
+            
+            readLine("AM: ", a, sizeof(a));
+            readLine("Course AM: ", b, sizeof(b));
+            snprintf(buffer, size, "6 | %s, %s\n", a, b);
+            return buffer; // check if the student has this course
         case 7:
-            // enter score for course with the studentId and the courseId
+            
         case 8:
             // update only the score, and the new update would count as a try
         case 9:
@@ -126,7 +149,7 @@ char* createQuery(int queryId, char *buffer, int size){
         case 0:
             // exit 
         default:
-            return 0;
+            return NULL;
     }
 
 }

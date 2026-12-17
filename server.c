@@ -5,6 +5,7 @@ int main(){
 
     char serverMessage[255] = "Message from the server\n";
     char clientMessage[255];
+    
     int serverSocket;
     int opt = 1;
     pid_t pid;
@@ -44,19 +45,34 @@ int main(){
     }
 
     while(1){
+        int pipeFd[2];
         int clientSocket = accept(serverSocket, NULL, NULL);
         if(clientSocket == -1){
             perror("Couldn't accept the client");
             return -1;
         }
+        pipe(pipeFd);
         pid = fork();
-        if (pid == 0) {
+        if (pid == 0) { //child process
             close(serverSocket);
-
+            // send the query to another process trough a pipe.
             ssize_t bytesRead = recv(clientSocket, clientMessage, sizeof(clientMessage) - 1, 0);
             if (bytesRead > 0) {
                 clientMessage[bytesRead] = '\0';
-                printf("Child (%d) received: %s", getpid(), clientMessage);
+                printf("Client (%d) received: %s", getpid(), clientMessage);
+                write(pipeFd[1], clientMessage, strlen(clientMessage));
+                char pipeMessage[strlen(clientMessage)];
+                ssize_t totalRead = 0;
+
+                while(totalRead < strlen(clientMessage)){
+                    ssize_t n = read(pipeFd[0], pipeMessage + totalRead, strlen(clientMessage) - totalRead);
+                    if(n<=0){
+                        break;
+                    }
+                    totalRead+= (size_t)n;
+                }
+                pipeMessage[totalRead] = '\0';
+                printf("Client (%d) got from pipe: %s", getpid(), pipeMessage);
                 send(clientSocket, serverMessage, strlen(serverMessage), 0);
             } else if (bytesRead < 0) {
                 perror("recv failed");

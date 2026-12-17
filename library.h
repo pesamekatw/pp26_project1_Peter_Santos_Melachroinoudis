@@ -38,7 +38,6 @@ typedef struct Course {
     char title[BUFFER_SIZE];
     char description[BUFFER_SIZE];
     int semester;
-    int counterOfStudents;
 }course_t;
 
 typedef struct Student {
@@ -69,7 +68,7 @@ void addStudent(darr_t *array, student_t student);
 
 // Course
 void readCourses(darr_t *array);
-int initArrayCourse(darr_t *array);
+int initArrayCourses(darr_t *array);
 int compareCourseId(const void* a, const void* b);
 void getCourseInfo(const course_t *course);
 void checkCourseExist(const course_t *course);
